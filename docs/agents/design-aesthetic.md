@@ -19,9 +19,11 @@ The automotive study follows the supplied rear three-quarter reference: a low ro
 
 The architectural study follows the supplied urban atrium photograph: monumental diagonal supports, an ascending canopy, and tall glass façades. Preserve the perspective and strong structural lines; use a receding forecourt, low seating, loose trees, and a few walking figures to establish human scale while keeping glazing selective. The earlier pavilion remains available in source but is outside the active rotation.
 
+The sphere study is loosely based on a pencil construction drawing of a sphere. Its theme is curves converging into one form. Faint guides (a bounding square, centre lines, a raking axis and the pole) come first. Dashed currents then spiral inward from both sides and fade towards the edges. Finally the sphere takes shape from its silhouette, a tilted equator, a pole ring, meridians and a second great circle. Arcs on the far side stay as faint guides. Retraced outlines, hatching on the shadow side and a low cast shadow finish the study.
+
 ## Motion and accessibility
 
-Drawing should feel gestural: varied stroke speeds, brief thinking pauses, and quick shading. The atrium draws in roughly forty-two seconds; the coupé continues into a detail pass for roughly twenty-five seconds. Each holds for twelve seconds after its final stroke, then fades before the next begins. The atrium and automotive study rotate from a random first choice without consecutive repeats; rough doodles are a future possibility.
+Drawing should feel gestural: varied stroke speeds, brief thinking pauses, and quick shading. The atrium draws in roughly forty-two seconds, the sphere in thirty-two, and the coupé continues into a detail pass for roughly twenty-five seconds. Each holds for twelve seconds after its final stroke, then fades before the next begins. The atrium, automotive and sphere studies rotate from a random first choice without consecutive repeats; rough doodles are a future possibility.
 
 Keep motion decorative. Preserve semantic HTML, readable content, navigation, and existing feature-flag behaviour. The canvas must not intercept input or appear to assistive technology. Show a completed static study immediately for reduced motion. Keep the pause/resume control visually hidden until keyboard focus, with screen-reader access, pause offscreen or in hidden tabs, and avoid repainting the canvas during the static hold.
 
@@ -35,4 +37,5 @@ Use the existing Astro and Canvas approach. Check text-safe placement at desktop
 - [Pavilion study](../../src/lib/sketch-glyphs.ts): authored strokes, timing, and fit calculation.
 - [Atrium study](../../src/lib/sketch-atrium.ts): photographic proportions, structural gestures, and selective glazing.
 - [Coupé study](../../src/lib/sketch-coupe.ts): gesture curves, wheel studies, and shading.
+- [Sphere study](../../src/lib/sketch-sphere.ts): projected sphere circles, converging dashed currents, and hatching.
 - [Sketch tests](../../src/lib/sketch-hero.test.ts): safe placement, completion, and reduced motion.
