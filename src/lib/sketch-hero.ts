@@ -2,8 +2,9 @@ import { fitStudy, STUDY_SIZE } from './sketch-glyphs';
 import type { Rect, Stroke } from './sketch-glyphs';
 import { createCoupe } from './sketch-coupe';
 import { createAtrium } from './sketch-atrium';
+import { createSphere } from './sketch-sphere';
 
-const STUDIES = [createCoupe, createAtrium];
+export const STUDIES = [createCoupe, createAtrium, createSphere];
 export const HOLD_DURATION = 12000;
 export const FADE_DURATION = 1400;
 
@@ -87,8 +88,7 @@ export function startSketchHero(canvas: HTMLCanvasElement, random = Math.random)
     elapsed += Math.min(now - previous, 64);
     previous = now;
     if (elapsed >= drawDuration + HOLD_DURATION + FADE_DURATION) {
-      // Choose among the other studies; with two, this naturally alternates
-      // after a random first choice. More studies can join without repeats.
+      // Choose among the other studies so the rotation never repeats a study.
       studyIndex = (studyIndex + 1 + Math.floor(random() * (STUDIES.length - 1))) % STUDIES.length;
       strokes = STUDIES[studyIndex]();
       drawDuration = Math.max(...strokes.map((stroke) => stroke.start + stroke.duration));

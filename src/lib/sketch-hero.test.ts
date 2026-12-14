@@ -2,7 +2,8 @@ import { afterEach, expect, test } from 'bun:test';
 import { createPavilion, DRAW_DURATION, fitStudy, STUDY_SIZE } from './sketch-glyphs';
 import { createAtrium } from './sketch-atrium';
 import { createCoupe } from './sketch-coupe';
-import { FADE_DURATION, HOLD_DURATION, startSketchHero } from './sketch-hero';
+import { createSphere } from './sketch-sphere';
+import { FADE_DURATION, HOLD_DURATION, startSketchHero, STUDIES } from './sketch-hero';
 
 for (const [width, height, text] of [
   [390, 844, { x: 32, y: 530, w: 240, h: 220 }],
@@ -26,7 +27,7 @@ for (const [width, height, text] of [
 }
 
 test('all studies finish within the animation and stay inside the safe footprint', () => {
-  for (const stroke of [...createPavilion(), ...createCoupe(), ...createAtrium()]) {
+  for (const stroke of [...createPavilion(), ...createCoupe(), ...createAtrium(), ...createSphere()]) {
     expect(stroke.start + stroke.duration).toBeLessThanOrEqual(45000);
     for (const point of stroke.points) {
       expect(point.x).toBeGreaterThanOrEqual(0);
@@ -176,7 +177,7 @@ test('rotation pauses in hidden tabs and responds to pause/resume', () => {
   expect(animated.pending()).toBe(false);
 });
 
-for (const choice of [0, 0.99]) {
+for (const choice of [0, 0.5, 0.99]) {
   test(`rotation changes the study after its hold and fade (choice ${choice})`, () => {
     const animated = scene(false, choice);
     const now = performance.now();
@@ -184,19 +185,18 @@ for (const choice of [0, 0.99]) {
     const advance = (duration: number) => {
       for (let i = 0; i < Math.ceil(duration / 64); i++) animated.advance(now + ++step * 64);
     };
-    const firstDuration = Math.max(
-      ...(choice === 0 ? createCoupe() : createAtrium()).map((stroke) => stroke.start + stroke.duration)
-    );
-    const nextDuration = Math.max(
-      ...(choice === 0 ? createAtrium() : createCoupe()).map((stroke) => stroke.start + stroke.duration)
-    );
+    const first = Math.floor(choice * STUDIES.length);
+    const next = (first + 1 + Math.floor(choice * (STUDIES.length - 1))) % STUDIES.length;
+    const duration = (index: number) => Math.max(...STUDIES[index]().map((stroke) => stroke.start + stroke.duration));
+    const firstDuration = duration(first);
+    const nextDuration = duration(next);
     advance(firstDuration);
-    const first = animated.drawn();
+    const finished = animated.drawn();
     advance(1000);
-    expect(animated.drawn()).toBe(first);
+    expect(animated.drawn()).toBe(finished);
     advance(HOLD_DURATION + FADE_DURATION + nextDuration);
     expect(animated.drawn()).toBeGreaterThan(0);
-    expect(animated.drawn()).not.toBe(first);
+    expect(animated.drawn()).not.toBe(finished);
     animated.motion.matches = true;
     animated.listeners.get('change')?.();
     expect(animated.pending()).toBe(false);
@@ -211,10 +211,15 @@ test('coupé detail continues beyond the original outline timing', () => {
   expect(Math.max(...strokes.map((stroke) => stroke.start + stroke.duration))).toBeGreaterThan(DRAW_DURATION * 1.5);
 });
 
-test('reduced motion paints a finished atrium without scheduling animation', () => {
-  const staticScene = scene(true, 0.99);
-  expect(staticScene.drawn()).toBeGreaterThan(0);
-  expect(staticScene.pending()).toBe(false);
-  expect(staticScene.button.hidden).toBe(true);
-  staticScene.cleanup();
-});
+for (const [name, choice] of [
+  ['atrium', 0.5],
+  ['sphere', 0.99]
+] as const) {
+  test(`reduced motion paints a finished ${name} without scheduling animation`, () => {
+    const staticScene = scene(true, choice);
+    expect(staticScene.drawn()).toBeGreaterThan(0);
+    expect(staticScene.pending()).toBe(false);
+    expect(staticScene.button.hidden).toBe(true);
+    staticScene.cleanup();
+  });
+}
