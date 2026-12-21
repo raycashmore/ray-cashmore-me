@@ -15,7 +15,7 @@ export async function getLDClient(): Promise<LaunchDarkly.LDClient> {
   }
 
   ldClient = LaunchDarkly.init(sdkKey);
-  await ldClient.waitForInitialization();
+  await ldClient.waitForInitialization({ timeout: 5 });
 
   return ldClient;
 }
