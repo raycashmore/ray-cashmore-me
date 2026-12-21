@@ -27,15 +27,15 @@ A "Virtual Ray" chat interface that answers questions about my experience and sk
 
 ## Tech Stack
 
-| Category | Technology |
-|----------|------------|
-| Framework | Astro 5 with React 19 islands |
-| AI/ML | OpenAI Embeddings, Claude/GPT-4o, TanStack AI |
-| Feature Flags | LaunchDarkly |
-| Styling | Tailwind CSS v4 with custom theme system |
-| Content | Astro Content Collections with Zod validation |
-| Deployment | Vercel (serverless functions) |
-| Runtime | Bun |
+| Category      | Technology                                    |
+| ------------- | --------------------------------------------- |
+| Framework     | Astro 5 with React 19 islands                 |
+| AI/ML         | OpenAI Embeddings, Claude/GPT-4o, TanStack AI |
+| Feature Flags | LaunchDarkly                                  |
+| Styling       | Tailwind CSS v4 with custom theme system      |
+| Content       | Astro Content Collections with Zod validation |
+| Deployment    | Vercel (serverless functions)                 |
+| Runtime       | Bun                                           |
 
 ## Architecture
 
@@ -67,9 +67,11 @@ bun run preview  # Preview production build
 
 ### Environment Variables
 
+Managed with [varlock](https://varlock.dev). The schema lives in `.env.schema`; secrets are read from 1Password via the desktop app (enable its CLI integration, then `bun run dev`). Check the setup with `bunx varlock load`.
+
 ```
-OPENAI_API_KEY=         # For embeddings and GPT-4o
-ANTHROPIC_API_KEY=      # For Claude
-LAUNCHDARKLY_SDK_KEY=   # Feature flags
-AI_PROVIDER=            # "anthropic" or "openai"
+OPENAI_API_KEY         # For embeddings and GPT-4o
+ANTHROPIC_API_KEY      # For Claude
+LAUNCHDARKLY_SDK_KEY   # Feature flags
+AI_PROVIDER            # "anthropic" or "openai"
 ```

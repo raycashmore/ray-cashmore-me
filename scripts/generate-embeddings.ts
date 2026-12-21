@@ -1,10 +1,9 @@
-import 'dotenv/config';
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import OpenAI from 'openai';
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY
 });
 
 const EMBEDDING_MODEL = 'text-embedding-3-small';
@@ -36,16 +35,14 @@ async function generateEmbeddings() {
   console.log('Generating embeddings via OpenAI...');
   const response = await openai.embeddings.create({
     model: EMBEDDING_MODEL,
-    input: texts,
+    input: texts
   });
 
   console.log('Processing embeddings...');
-  const chunksWithEmbeddings: KnowledgeChunkWithEmbedding[] = chunks.map(
-    (chunk, index) => ({
-      ...chunk,
-      embedding: response.data[index].embedding,
-    })
-  );
+  const chunksWithEmbeddings: KnowledgeChunkWithEmbedding[] = chunks.map((chunk, index) => ({
+    ...chunk,
+    embedding: response.data[index].embedding
+  }));
 
   console.log('Writing output file...');
   writeFileSync(outputPath, JSON.stringify(chunksWithEmbeddings, null, 2));
