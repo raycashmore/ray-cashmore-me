@@ -27,6 +27,11 @@ jobs:
 
       - name: Build
         run: bun run build
+        env:
+          # Placeholders satisfy the varlock schema; the build never calls these APIs
+          ANTHROPIC_API_KEY: ci-placeholder
+          OPENAI_API_KEY: ci-placeholder
+          LAUNCHDARKLY_SDK_KEY: ci-placeholder
 
       - name: CI done
         run: echo "Build OK"

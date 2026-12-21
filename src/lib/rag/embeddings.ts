@@ -1,8 +1,8 @@
-import 'dotenv/config';
+import { ENV } from 'varlock/env';
 import OpenAI from 'openai';
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: ENV.OPENAI_API_KEY
 });
 
 const EMBEDDING_MODEL = 'text-embedding-3-small';
@@ -13,7 +13,7 @@ const EMBEDDING_MODEL = 'text-embedding-3-small';
 export async function embedQuery(text: string): Promise<number[]> {
   const response = await openai.embeddings.create({
     model: EMBEDDING_MODEL,
-    input: text,
+    input: text
   });
 
   return response.data[0].embedding;
@@ -25,7 +25,7 @@ export async function embedQuery(text: string): Promise<number[]> {
 export async function embedTexts(texts: string[]): Promise<number[][]> {
   const response = await openai.embeddings.create({
     model: EMBEDDING_MODEL,
-    input: texts,
+    input: texts
   });
 
   return response.data.map((item) => item.embedding);

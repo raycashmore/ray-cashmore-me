@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import { ENV } from 'varlock/env';
 import * as LaunchDarkly from '@launchdarkly/node-server-sdk';
 
 let ldClient: LaunchDarkly.LDClient | null = null;
@@ -8,7 +8,7 @@ export async function getLDClient(): Promise<LaunchDarkly.LDClient> {
     return ldClient;
   }
 
-  const sdkKey = process.env.LAUNCHDARKLY_SDK_KEY;
+  const sdkKey = ENV.LAUNCHDARKLY_SDK_KEY;
 
   if (!sdkKey) {
     throw new Error('LAUNCHDARKLY_SDK_KEY environment variable is not set');
@@ -20,10 +20,7 @@ export async function getLDClient(): Promise<LaunchDarkly.LDClient> {
   return ldClient;
 }
 
-export async function getFeatureFlag(
-  flagKey: string,
-  defaultValue: boolean
-): Promise<boolean> {
+export async function getFeatureFlag(flagKey: string, defaultValue: boolean): Promise<boolean> {
   try {
     const client = await getLDClient();
 
@@ -31,7 +28,7 @@ export async function getFeatureFlag(
     const context: LaunchDarkly.LDContext = {
       kind: 'user',
       key: 'anonymous',
-      anonymous: true,
+      anonymous: true
     };
 
     return await client.variation(flagKey, context, defaultValue);

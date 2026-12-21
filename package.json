@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-embeddings": "node scripts/generate-embeddings.ts"
+    "generate-embeddings": "varlock run -- node scripts/generate-embeddings.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
@@ -21,14 +21,16 @@
     "@tanstack/ai-anthropic": "^0.2.0",
     "@tanstack/ai-openai": "^0.2.1",
     "@tanstack/ai-react": "^0.2.2",
+    "@varlock/1password-plugin": "^2.0.7",
+    "@varlock/astro-integration": "^1.4.7",
     "astro": "^5.16.8",
-    "dotenv": "^17.2.3",
     "openai": "^6.16.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "tailwindcss": "^4.1.18",
+    "varlock": "^1.26.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
