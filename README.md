@@ -2,6 +2,8 @@
 
 Personal portfolio website featuring an AI-powered conversational interface with RAG (Retrieval Augmented Generation).
 
+Project planning and issue tracking live in a private Notion workspace. See [project instructions](AGENTS.md#project-work) for the workflow.
+
 ## Technical Highlights
 
 ### RAG-Powered AI Chat
