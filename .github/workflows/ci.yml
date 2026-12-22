@@ -17,6 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -27,6 +32,11 @@ jobs:
 
       - name: Build
         run: bun run build
+        env:
+          # Placeholders satisfy the varlock schema. The build only reaches
+          # LaunchDarkly during prerender, where it times out and uses defaults.
+          OPENAI_API_KEY: ci-placeholder
+          LAUNCHDARKLY_SDK_KEY: ci-placeholder
 
       - name: CI done
         run: echo "Build OK"
