@@ -2,7 +2,8 @@
 
 ## Runtime
 
-- Use `bun`.
+- Use `bun` for installs and scripts, and Node 24 (see `.nvmrc` and `engines.node`) to run the build.
+- The `build` script calls Astro through `node` directly on purpose. `@astrojs/vercel` picks the function runtime from whatever runs the build, so building under Bun deploys the function on the Bun runtime, which crashes at startup.
 - The repo declares `bun >= 1.0.0` in `package.json`.
 - `bun.lock` is present, so avoid switching package managers unless the project is intentionally being migrated.
 
@@ -45,4 +46,6 @@ Environment variables are managed with [varlock](https://varlock.dev). `.env.sch
 - `ANTHROPIC_API_KEY` is used for the Anthropic chat provider.
 - `LAUNCHDARKLY_SDK_KEY` is used for server-side feature flag evaluation.
 - `AI_PROVIDER` selects the chat provider: `anthropic` or `openai`.
+- The Astro integration bakes resolved values into the server build as a fallback. Let Vercel run the build; do not run `vercel build` or `vercel deploy --prebuilt` locally, which would upload keys resolved from 1Password.
+- `ANTHROPIC_API_KEY` is optional and has no 1Password reference. To use `AI_PROVIDER=anthropic`, add the key to the vault and an `op(...)` reference in `.env.schema`.
 - Run `bunx varlock load` to validate the schema and see (redacted) resolved values.

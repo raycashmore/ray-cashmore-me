@@ -29,7 +29,7 @@ A "Virtual Ray" chat interface that answers questions about my experience and sk
 
 | Category      | Technology                                    |
 | ------------- | --------------------------------------------- |
-| Framework     | Astro 5 with React 19 islands                 |
+| Framework     | Astro 7 with React 19 islands                 |
 | AI/ML         | OpenAI Embeddings, Claude/GPT-4o, TanStack AI |
 | Feature Flags | LaunchDarkly                                  |
 | Styling       | Tailwind CSS v4 with custom theme system      |
